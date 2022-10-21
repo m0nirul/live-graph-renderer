@@ -1,0 +1,15 @@
+[package]
+name = "live-graph-renderer"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A high-performance Rust framework for real-time visualization of large, dynamic graph data."
+license = "MIT"
+repository = "https://github.com/your-username/live-graph-renderer" # Placeholder
+
+[dependencies]
+winit = "0.29" # Windowing library
+wgpu = "0.19"  # GPU graphics API
+pollster = "0.3" # Utility for blocking on futures, often used with wgpu examples
+env_logger = "0.11" # Logging utility
+log = "0.4" # Logging facade
