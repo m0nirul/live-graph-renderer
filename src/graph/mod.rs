@@ -1,75 +1,82 @@
-//! Core data structures for representing graph elements.
+//! Core graph data structures and traits.
 
-use glam::Vec3;
-
-/// A unique identifier for a graph node.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct NodeId(pub u64);
-
-impl From<u64> for NodeId {
-    fn from(id: u64) -> Self {
-        NodeId(id)
-    }
-}
-
-impl From<usize> for NodeId {
-    fn from(id: usize) -> Self {
-        NodeId(id as u64)
-    }
-}
-
-/// A unique identifier for a graph edge.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct EdgeId(pub u64);
-
-impl From<u64> for EdgeId {
-    fn from(id: u64) -> Self {
-        EdgeId(id)
-    }
-}
-
-impl From<usize> for EdgeId {
-    fn from(id: usize) -> Self {
-        EdgeId(id as u64)
-    }
-}
+pub type NodeId = u32;
+pub type EdgeId = u32;
 
 /// Represents a node in the graph.
-/// Contains its unique identifier and current 3D position.
-#[derive(Debug, Clone, PartialEq)]
+///
+/// Contains basic rendering properties and a unique identifier.
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Node {
     pub id: NodeId,
-    pub position: Vec3,
-    // TODO: Add more node attributes like color, size, label, etc.
-}
-
-impl Node {
-    /// Creates a new node with a given ID and an initial position.
-    pub fn new(id: NodeId, position: Vec3) -> Self {
-        Node {
-            id,
-            position,
-        }
-    }
+    pub position: [f32; 3], // 3D position (x, y, z)
+    pub color: [f32; 4],    // RGBA color
+    pub radius: f32,       // Visual radius/size of the node
+    // Future additions: velocity, mass for force-directed layout, custom data payload
 }
 
 /// Represents an edge connecting two nodes in the graph.
-/// Contains its unique identifier and the IDs of its source and target nodes.
-#[derive(Debug, Clone, PartialEq, Eq)]
+///
+/// Contains basic rendering properties and references to its source and target nodes.
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Edge {
     pub id: EdgeId,
     pub source: NodeId,
     pub target: NodeId,
-    // TODO: Add more edge attributes like weight, color, style, etc.
+    pub color: [f32; 4],    // RGBA color
+    pub thickness: f32,     // Visual thickness of the edge
+    // Future additions: weight, direction, custom data payload
 }
 
-impl Edge {
-    /// Creates a new edge with a given ID, source, and target nodes.
-    pub fn new(id: EdgeId, source: NodeId, target: NodeId) -> Self {
-        Edge {
-            id,
-            source,
-            target,
+/// A simple container for graph data.
+///
+/// Manages collections of nodes and edges.
+#[derive(Debug, Default)]
+pub struct Graph {
+    nodes: Vec<Node>,
+    edges: Vec<Edge>,
+    // In a production system, these might be HashMaps for faster ID-based lookup
+    // or use a more sophisticated graph library.
+}
+
+impl Graph {
+    /// Creates a new, empty `Graph`.
+    pub fn new() -> Self {
+        Graph {
+            nodes: Vec::new(),
+            edges: Vec::new(),
         }
+    }
+
+    /// Adds a node to the graph.
+    pub fn add_node(&mut self, node: Node) {
+        // In a more robust implementation, we would check for duplicate IDs
+        self.nodes.push(node);
+    }
+
+    /// Adds an edge to the graph.
+    pub fn add_edge(&mut self, edge: Edge) {
+        // In a more robust implementation, we would check for duplicate IDs
+        self.edges.push(edge);
+    }
+
+    /// Returns a slice of all nodes in the graph.
+    pub fn nodes(&self) -> &[Node] {
+        &self.nodes
+    }
+
+    /// Returns a slice of all edges in the graph.
+    pub fn edges(&self) -> &[Edge] {
+        &self.edges
+    }
+
+    /// Returns the number of nodes in the graph.
+    pub fn num_nodes(&self) -> usize {
+        self.nodes.len()
+    }
+
+    /// Returns the number of edges in the graph.
+    pub fn num_edges(&self) -> usize {
+        self.edges.len()
     }
 }
