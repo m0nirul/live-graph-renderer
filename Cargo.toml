@@ -3,18 +3,7 @@ name = "live-graph-renderer"
 version = "0.1.0"
 edition = "2021"
 
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
 [dependencies]
-log = "0.4"
-env_logger = "0.10"
-winit = "0.28"
-# wgpu needs a higher minor version of raw-window-handle than winit currently provides,
-# so we depend on wgpu with features. wgpu will then provide the correct raw-window-handle
-wgpu = { version = "0.16", features = ["spirv"] }
-pollster = "0.3" # Used for block_on on web
-
-# Error handling library
-thiserror = "1.0"
-
-[build-dependencies]
-# Not used yet, but will be needed for shader compilation
-# shaderc = "0.8"
+glam = "0.27" # For vector math (Vec3, etc.)
