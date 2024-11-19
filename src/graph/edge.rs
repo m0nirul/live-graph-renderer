@@ -1,34 +1,34 @@
-//! Defines the fundamental Edge structure for the graph.
+use std::hash::{Hash, Hasher};
 
-/// Represents an edge connecting two nodes in the graph.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy)]
 pub struct Edge {
-    pub id: u64, // Unique ID for the edge itself
-    pub source_node_id: u64,
-    pub target_node_id: u64,
-    pub color: [f32; 4], // RGBA
+    pub id: u64,
+    pub source: u64, // ID of the source node
+    pub target: u64, // ID of the target node
     pub weight: f32,
 }
 
+impl PartialEq for Edge {
+    fn eq(&self, other: &Self) -> bool {
+        // For equality, we primarily rely on the unique ID of the edge.
+        // Depending on graph semantics (e.g., directed/undirected, multigraphs),
+        // additional checks for source/target might be needed, but a unique
+        // ID is generally sufficient for identifying a specific edge instance.
+        self.id == other.id
+    }
+}
+
+impl Eq for Edge {}
+
+impl Hash for Edge {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.id.hash(state);
+    }
+}
+
 impl Edge {
-    /// Creates a new `Edge` connecting two nodes with a given weight and color.
-    pub fn new(id: u64, source: u64, target: u64, weight: f32, color: [f32; 4]) -> Self {
-        Edge {
-            id,
-            source_node_id: source,
-            target_node_id: target,
-            color,
-            weight,
-        }
-    }
-
-    /// Sets the color of the edge.
-    pub fn set_color(&mut self, new_color: [f32; 4]) {
-        self.color = new_color;
-    }
-
-    /// Sets the weight of the edge.
-    pub fn set_weight(&mut self, new_weight: f32) {
-        self.weight = new_weight;
+    /// Creates a new `Edge` with the given ID, source/target node IDs, and weight.
+    pub fn new(id: u64, source: u64, target: u64, weight: f32) -> Self {
+        Edge { id, source, target, weight }
     }
 }
