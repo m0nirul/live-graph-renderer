@@ -1,27 +1,25 @@
-//! # Live Graph Renderer
+//! `live-graph-renderer` is a high-performance Rust framework for real-time visualization
+//! of large, dynamic graph data.
 //!
-//! A high-performance Rust framework for real-time visualization of large, dynamic graph data.
+//! This crate provides the core components for building applications that need to display
+//! and interact with evolving graph structures efficiently. It leverages GPU acceleration
+//! for layout algorithms and rendering to handle millions of nodes and edges with smooth,
+//! interactive 3D graphics.
 //!
-//! This crate provides a foundation for building interactive 3D graph applications with
-//! GPU-accelerated layouts, high-throughput data ingestion, and advanced rendering capabilities.
+//! ## Key Features:
 //!
-//! ## Features
+//! - GPU-accelerated force-directed layout algorithms for dynamic graphs.
+//! - High-throughput data ingestion and processing for streaming graph updates.
+//! - Interactive 3D rendering of millions of nodes and edges with level-of-detail (LOD) optimizations.
+//! - Programmable shaders for custom node/edge styling and advanced visual effects.
+//! - Pluggable architecture for integrating diverse graph data sources and interaction models.
 //!
-//! - **GPU-accelerated Layouts**: Force-directed layout algorithms optimized for dynamic graphs.
-//! - **Streaming Data Ingestion**: High-throughput processing for real-time graph updates.
-//! - **Interactive 3D Rendering**: Visualize millions of nodes and edges with Level-of-Detail (LOD) optimizations.
-//! - **Programmable Shaders**: Customize node/edge styling and implement advanced visual effects.
-//! - **Pluggable Architecture**: Integrate diverse graph data sources and interaction models easily.
+//! ## Modules:
 //!
-//! ## Getting Started
-//!
-//! (This section will be expanded later with examples and usage instructions.)
-//!
-//! The core components include the [`graph`] data structures, [`renderer`] for visualization,
-//! and various utilities for data processing and interaction.
+//! - `graph`: Defines the core data structures for nodes, edges, and the graph itself.
+//! - `renderer`: Contains the rendering engine and related components for 3D visualization.
 
-// Re-export modules for easier access
 pub mod graph;
 pub mod renderer;
 
-// Other public items will be defined here later
+// Future modules will be added here, e.g., layout, input, data_source

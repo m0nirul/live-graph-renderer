@@ -1,48 +1,30 @@
-# live-graph-renderer
+# Live Graph Renderer
 
-A high-performance Rust framework for real-time visualization of large, dynamic graph data. It enables developers to build interactive applications that visually represent constantly evolving graph structures and streaming data relationships with exceptional performance and clarity.
+A high-performance Rust framework for real-time visualization of large, dynamic graph data.
 
-## Features (Planned)
+## Overview
 
-*   GPU-accelerated force-directed layout algorithms for dynamic graphs.
-*   High-throughput data ingestion and processing for streaming graph updates.
-*   Interactive 3D rendering of millions of nodes and edges with level-of-detail (LOD) optimizations.
-*   Programmable shaders for custom node/edge styling and advanced visual effects.
-*   Pluggable architecture for integrating diverse graph data sources and interaction models.
+The `live-graph-renderer` project aims to provide a robust and efficient solution for visualizing complex graph structures that change over time. Built with Rust for safety and performance, and leveraging modern GPU capabilities, it's designed to handle millions of nodes and edges with smooth, interactive 3D rendering.
 
-## Installation
+## Key Features
 
-1.  **Install Rust:** If you don't have Rust installed, you can do so using `rustup`:
-    ```bash
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-    ```
-    Follow the on-screen instructions. This will install `rustc`, `cargo`, and other essential tools.
+*   **GPU-accelerated Force-Directed Layouts:** Efficiently compute dynamic graph layouts using the power of the GPU, ensuring smooth transitions and responsiveness even with large datasets.
+*   **High-Throughput Data Ingestion:** Process streaming graph updates in real-time, allowing for live visualization of evolving data.
+*   **Interactive 3D Rendering:** Visualize millions of nodes and edges in a 3D environment with intelligent level-of-detail (LOD) optimizations to maintain performance.
+*   **Programmable Shaders:** Customize the appearance of nodes and edges with programmable shaders, enabling advanced visual effects and tailored styling.
+*   **Pluggable Architecture:** Integrate seamlessly with diverse graph data sources and interaction models through a flexible and extensible design.
 
-2.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/live-graph-renderer.git # Replace with actual repo URL
-    cd live-graph-renderer
-    ```
+## Getting Started
 
-3.  **Install system dependencies:**
-    `live-graph-renderer` uses `wgpu`, which leverages your system's native graphics APIs (Vulkan, Metal, DX12). Ensure your graphics drivers are up to date.
-    *   **Linux:** You might need to install development packages for Vulkan (e.g., `libvulkan-dev` on Debian/Ubuntu, `vulkan-headers` and `vulkan-loader` on Arch).
-    *   **Windows:** Ensure your graphics drivers are updated. DirectX 12 is usually available by default on modern Windows versions.
-    *   **macOS:** Metal is available by default.
+To use `live-graph-renderer` in your project, add it as a dependency in your `Cargo.toml`:
 
-## Usage
-
-To build and run the example application:
-
-```bash
-cargo run
+```toml
+[dependencies]
+live-graph-renderer = "0.1.0"
 ```
 
-This will open a window displaying a basic graph. You can press `Esc` or close the window to exit.
+More detailed usage examples will follow in future updates.
 
-## Development
+## License
 
-The project is structured as a library (`src/lib.rs`) with an example application (`src/main.rs`).
-The core rendering logic resides in `src/renderer.rs`.
-
-Feel free to contribute by opening issues or pull requests!
+This project is licensed under [LICENSE TYPE, e.g., MIT or Apache 2.0].
