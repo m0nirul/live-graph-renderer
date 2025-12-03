@@ -1,34 +1,29 @@
-use std::hash::{Hash, Hasher};
+use super::node::NodeId;
 
-#[derive(Debug, Clone, Copy)]
+/// Unique identifier for an edge within the graph.
+pub type EdgeId = u32;
+
+/// Represents a single edge connecting two nodes in the graph.
+#[derive(Debug, Clone, PartialEq)]
 pub struct Edge {
-    pub id: u64,
-    pub source: u64, // ID of the source node
-    pub target: u64, // ID of the target node
-    pub weight: f32,
-}
-
-impl PartialEq for Edge {
-    fn eq(&self, other: &Self) -> bool {
-        // For equality, we primarily rely on the unique ID of the edge.
-        // Depending on graph semantics (e.g., directed/undirected, multigraphs),
-        // additional checks for source/target might be needed, but a unique
-        // ID is generally sufficient for identifying a specific edge instance.
-        self.id == other.id
-    }
-}
-
-impl Eq for Edge {}
-
-impl Hash for Edge {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.id.hash(state);
-    }
+    pub id: EdgeId,
+    pub source: NodeId,
+    pub target: NodeId,
+    pub color: [f32; 4], // Example: RGBA color
+    pub weight: f32,     // Example: Edge weight/strength
+    // Add other edge-specific properties as needed (e.g., type, label)
 }
 
 impl Edge {
-    /// Creates a new `Edge` with the given ID, source/target node IDs, and weight.
-    pub fn new(id: u64, source: u64, target: u64, weight: f32) -> Self {
-        Edge { id, source, target, weight }
+    /// Creates a new Edge with a placeholder ID. The actual unique ID
+    /// will be assigned by the `Graph` structure when the edge is added.
+    pub fn new(source: NodeId, target: NodeId, color: [f32; 4], weight: f32) -> Self {
+        Self {
+            id: 0, // Placeholder ID
+            source,
+            target,
+            color,
+            weight,
+        }
     }
 }
